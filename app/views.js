@@ -45,7 +45,7 @@ function signedAmount(tx) {
 function txRow(tx, deletable = false) {
   const cat = catOf(tx.category);
   return (
-    `<li class="tx">` +
+    `<li class="tx" data-cat="${esc(tx.category)}">` +
     `<span class="cat-dot" style="background:${cat.color}"></span>` +
     `<span class="tx-cat">${esc(cat.label)}</span>` +
     `<span class="tx-note">${esc(tx.note || "")}</span>` +

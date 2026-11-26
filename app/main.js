@@ -22,7 +22,6 @@ const ROUTES = {
   "/plan": planView,
 };
 
-const LABEL_TO_ID = Object.fromEntries(CATEGORIES.map((c) => [c.label, c.id]));
 const CATS_BY_KIND = {
   expense: CATEGORIES.filter((c) => c.kind === "expense"),
   income: CATEGORIES.filter((c) => c.kind === "income"),
@@ -61,27 +60,35 @@ function esc(s) {
 
 // --- transactions ------------------------------------------------------------
 
-function rowCategoryId(row) {
-  const label = row.querySelector(".tx-cat")?.textContent.trim();
-  return LABEL_TO_ID[label] || null;
-}
-
 function applyFilter(filter) {
-  document.querySelectorAll(".tx-group").forEach((group) => {
-    let visible = 0;
-    group.querySelectorAll(".tx").forEach((row) => {
-      const show = filter === "all" || rowCategoryId(row) === filter;
-      row.hidden = !show;
-      if (show) visible++;
-    });
-    const heading = group.querySelector(".tx-date");
-    if (heading) heading.hidden = visible === 0;
+  const container = document.querySelector(".tx-groups");
+  if (!container) return;
+
+  // Walk headings and rows in document order; each heading owns the rows
+  // that follow it until the next heading.
+  let heading = null;
+  let visible = 0;
+  const flushHeading = () => {
+    if (heading) heading.style.display = visible === 0 ? "none" : "";
+  };
+
+  container.querySelectorAll(".tx-date, .tx").forEach((el) => {
+    if (el.classList.contains("tx-date")) {
+      flushHeading();
+      heading = el;
+      visible = 0;
+      return;
+    }
+    const show = filter === "all" || el.dataset.cat === filter;
+    el.style.display = show ? "" : "none";
+    if (show) visible++;
   });
+  flushHeading();
 }
 
 function wireTransactions() {
-  // Filter chips — "all" shows everything; otherwise match the row's
-  // category label (rendered in .tx-cat) against CATEGORIES labels.
+  // Filter chips — "all" shows everything; otherwise rows are matched on
+  // their data-cat attribute (the transaction's category id).
   let activeFilter = "all";
   document.querySelectorAll("[data-filter]").forEach((chip) => {
     chip.addEventListener("click", (e) => {
