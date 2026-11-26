@@ -42,7 +42,7 @@ function signedAmount(tx) {
   return `<span class="amount ${catOf(tx.category).kind === "income" ? "in" : "out"}">${sign}${fmt(tx.amount)}</span>`;
 }
 
-function txRow(tx) {
+function txRow(tx, deletable = false) {
   const cat = catOf(tx.category);
   return (
     `<li class="tx">` +
@@ -50,6 +50,9 @@ function txRow(tx) {
     `<span class="tx-cat">${esc(cat.label)}</span>` +
     `<span class="tx-note">${esc(tx.note || "")}</span>` +
     signedAmount(tx) +
+    (deletable
+      ? `<button type="button" class="del" data-del="${esc(tx.id)}" aria-label="Delete entry">✕</button>`
+      : "") +
     `</li>`
   );
 }
@@ -101,7 +104,7 @@ export function dashboardView(state) {
   const recent = [...txs]
     .sort((a, b) => (a.date === b.date ? b.id.localeCompare(a.id) : b.date.localeCompare(a.date)))
     .slice(0, 6)
-    .map(txRow)
+    .map((t) => txRow(t))
     .join("");
 
   // Coming up — next 3 bills by dueDay after the 26th, wrapping to next month.
@@ -220,7 +223,7 @@ export function transactionsView(state) {
       ([date, list]) =>
         `<section class="tx-group">` +
         `<h3 class="tx-date">${date}</h3>` +
-        `<ul class="tx-list">${list.map(txRow).join("")}</ul>` +
+        `<ul class="tx-list">${list.map((t) => txRow(t, true)).join("")}</ul>` +
         `</section>`
     )
     .join("");

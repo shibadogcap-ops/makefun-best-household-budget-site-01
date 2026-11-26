@@ -109,10 +109,10 @@ export const MONTHLY_HISTORY = [
 // Monthly budget per expense category, in yen.
 export const BUDGETS = [
   { category: "housing", amount: 95000 },
-  { category: "groceries", amount: 45000 },
-  { category: "dining", amount: 25000 },
-  { category: "transport", amount: 15000 },
-  { category: "utilities", amount: 26000 },
+  { category: "groceries", amount: 60000 },
+  { category: "dining", amount: 30000 },
+  { category: "transport", amount: 36000 },
+  { category: "utilities", amount: 27000 },
   { category: "health", amount: 12000 },
   { category: "leisure", amount: 20000 },
   { category: "subscriptions", amount: 6000 },

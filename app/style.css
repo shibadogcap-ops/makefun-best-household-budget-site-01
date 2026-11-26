@@ -163,9 +163,9 @@ main#app {
 
 .dashboard > .grid.stats .stat { padding: var(--space-2) var(--space-4); }
 .dashboard > .grid.stats .stat + .stat { border-left: 1px solid rgba(255, 255, 255, 0.12); }
-.dashboard > .grid.stats .stat-label { color: #b9c8dc; }
-.dashboard > .grid.stats .stat-value { color: #fff; }
-.dashboard > .grid.stats .stat-value.over { color: #ffb4a3; }
+.dashboard > .grid.stats .stat-label { color: var(--muted); }
+.dashboard > .grid.stats .stat-value { color: var(--ink); }
+.dashboard > .grid.stats .stat-value.over { color: var(--accent); }
 
 /* --- Stats ---------------------------------------------------------------- */
 .stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -182,6 +182,7 @@ main#app {
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 /* --- Filter chips ---------------------------------------------------------- */
@@ -304,6 +305,21 @@ td .cat-dot, th .cat-dot { vertical-align: middle; }
 }
 
 .tx-note:empty { display: none; }
+
+.tx .del {
+  align-self: center;
+  flex: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tx .del:hover { color: var(--accent); background: rgba(216, 79, 53, 0.08); }
 
 .amount {
   font-weight: 650;
